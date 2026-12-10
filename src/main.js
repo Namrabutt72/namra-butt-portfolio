@@ -1,60 +1,62 @@
 import './style.css'
-import heroImg from './assets/hero.png'
-import javascriptLogo from './assets/javascript.svg'
-import viteLogo from './assets/vite.svg'
-import { setupCounter } from './counter.js'
 
-document.querySelector('#app').innerHTML = `
-<section id="center">
-  <div class="hero">
-    <img src="${heroImg}" class="base" width="170" height="179">
-    <img src="${javascriptLogo}" class="framework" alt="JavaScript logo"/>
-    <img src="${viteLogo}" class="vite" alt="Vite logo" />
-  </div>
-  <div>
-    <h1>Get started</h1>
-    <p>Edit <code>src/main.js</code> and save to test <code>HMR</code></p>
-  </div>
-  <button id="counter" type="button" class="counter"></button>
-</section>
+document.documentElement.classList.add('js')
 
-<div class="ticks"></div>
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear()
 
-<section id="next-steps">
-  <div id="docs">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#documentation-icon"></use></svg>
-    <h2>Documentation</h2>
-    <p>Your questions, answered</p>
-    <ul>
-      <li>
-        <a href="https://vite.dev/" target="_blank">
-          <img class="logo" src="${viteLogo}" alt="" />
-          Explore Vite
-        </a>
-      </li>
-      <li>
-        <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-          <img class="button-icon" src="${javascriptLogo}" alt="">
-          Learn more
-        </a>
-      </li>
-    </ul>
-  </div>
-  <div id="social">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#social-icon"></use></svg>
-    <h2>Connect with us</h2>
-    <p>Join the Vite community</p>
-    <ul>
-      <li><a href="https://github.com/vitejs/vite" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#github-icon"></use></svg>GitHub</a></li>
-      <li><a href="https://chat.vite.dev/" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#discord-icon"></use></svg>Discord</a></li>
-      <li><a href="https://x.com/vite_js" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#x-icon"></use></svg>X.com</a></li>
-      <li><a href="https://bsky.app/profile/vite.dev" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#bluesky-icon"></use></svg>Bluesky</a></li>
-    </ul>
-  </div>
-</section>
+// Mobile menu
+const toggle = document.querySelector('.nav-toggle')
+const links = document.getElementById('nav-links')
+const toggleLabel = toggle.querySelector('.sr-only')
 
-<div class="ticks"></div>
-<section id="spacer"></section>
-`
+function setMenu(open) {
+  toggle.setAttribute('aria-expanded', String(open))
+  links.classList.toggle('is-open', open)
+  toggleLabel.textContent = open ? 'Close menu' : 'Open menu'
+}
 
-setupCounter(document.querySelector('#counter'))
+toggle.addEventListener('click', () => {
+  setMenu(toggle.getAttribute('aria-expanded') !== 'true')
+})
+links.addEventListener('click', (e) => {
+  if (e.target.closest('a')) setMenu(false)
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') setMenu(false)
+})
+
+// Header shadow once the page is scrolled
+const header = document.querySelector('.site-header')
+const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8)
+onScroll()
+window.addEventListener('scroll', onScroll, { passive: true })
+
+// Highlight the nav link of the section in view
+const navAnchors = [...links.querySelectorAll('a[href^="#"]')]
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return
+      navAnchors.forEach((a) =>
+        a.classList.toggle('is-active', a.getAttribute('href') === `#${entry.target.id}`),
+      )
+    })
+  },
+  { rootMargin: '-45% 0px -50% 0px' },
+)
+document.querySelectorAll('main section[id]').forEach((s) => sectionObserver.observe(s))
+
+// Fade sections in as they scroll into view
+const revealObserver = new IntersectionObserver(
+  (entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible')
+        obs.unobserve(entry.target)
+      }
+    })
+  },
+  { threshold: 0.12 },
+)
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))

@@ -2,12 +2,350 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio</title>
+    <title>Namra Khalid Butt | Behavioral & Digital Economics, Statistics</title>
+    <meta
+      name="description"
+      content="Portfolio of Namra Khalid Butt, Master 2 student in Behavioral Digital Economics and Effective Management (BDEEM) at Université Marie et Louis Pasteur, with a background in Statistics."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f1e33" />
   </head>
   <body>
-    <div id="app"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <nav class="nav container" aria-label="Main">
+        <a class="nav-brand" href="#top" aria-label="Namra Khalid Butt, back to top">
+          <span class="brand-mark" aria-hidden="true">NB</span>
+          <span class="brand-name">Namra Khalid Butt</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span class="sr-only">Open menu</span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a class="nav-cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <p class="eyebrow">Behavioral &amp; Digital Economics · Statistics</p>
+            <h1>Namra Khalid Butt</h1>
+            <p class="hero-lead">
+              Master 2 student in Behavioral Digital Economics and Effective Management (BDEEM)
+              at Université Marie et Louis Pasteur, Besançon. I combine a strong statistics
+              background with behavioral insight to understand how people decide, and how
+              organizations can design better choices.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">View my work</a>
+              <a class="btn btn-ghost" href="#contact">Get in touch</a>
+              <!-- Put your CV in the /public folder as cv.pdf, then this link works -->
+              <a class="btn btn-link" href="/cv.pdf" download>Download CV ↓</a>
+            </div>
+            <ul class="hero-meta" aria-label="Quick facts">
+              <li>Besançon, France</li>
+              <li>M2 BDEEM, [2025–2026]</li>
+              <li>[Open to internships from Month Year]</li>
+            </ul>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <!-- To use a photo: replace this div's contents with
+                 <img src="/photo.jpg" alt="Portrait of Namra Khalid Butt" class="hero-photo" />
+                 and put photo.jpg in the /public folder. -->
+            <div class="hero-card">
+              <svg viewBox="0 0 240 160" class="hero-chart">
+                <defs>
+                  <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 150 C 40 150, 60 140, 90 110 S 140 40, 170 30 S 220 22, 240 20 L 240 160 L 0 160 Z" fill="url(#area)" />
+                <path d="M0 150 C 40 150, 60 140, 90 110 S 140 40, 170 30 S 220 22, 240 20" fill="none" stroke="currentColor" stroke-width="3" />
+                <g fill="currentColor" opacity="0.55">
+                  <circle cx="22" cy="138" r="3" /><circle cx="48" cy="146" r="3" /><circle cx="70" cy="126" r="3" />
+                  <circle cx="96" cy="112" r="3" /><circle cx="118" cy="78" r="3" /><circle cx="140" cy="60" r="3" />
+                  <circle cx="162" cy="42" r="3" /><circle cx="190" cy="34" r="3" /><circle cx="214" cy="18" r="3" />
+                </g>
+              </svg>
+              <div class="hero-card-caption">
+                <span class="monogram">NB</span>
+                <span>Data · Behavior · Decisions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="section" id="about">
+        <div class="container about-grid">
+          <header class="section-head">
+            <p class="eyebrow">About</p>
+            <h2>Numbers first, people always</h2>
+          </header>
+          <div class="about-body reveal">
+            <p>
+              I started in Statistics, where I learned to [describe your Bachelor focus, for
+              example: model data, design surveys and test hypotheses]. That training made me
+              curious about the human side of the numbers: why people often decide in ways
+              that standard models do not predict.
+            </p>
+            <p>
+              The BDEEM Master at Université Marie et Louis Pasteur lets me explore exactly that,
+              bringing together behavioral economics, the digital economy and management. I am
+              especially interested in [your interests, for example: nudges and choice
+              architecture, online consumer behavior, experimental methods, data-driven
+              decision-making].
+            </p>
+            <p>
+              I am currently looking for [an internship / a first role / a PhD position] in
+              [field or sector], starting [Month Year].
+            </p>
+            <dl class="about-facts">
+              <div><dt>Based in</dt><dd>Besançon, France</dd></div>
+              <div><dt>Languages</dt><dd>[English (C1), French (B1), Urdu (native)]</dd></div>
+              <div><dt>Focus</dt><dd>Behavioral economics, applied statistics, digital markets</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section class="section section-alt" id="skills">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Skills</p>
+            <h2>What I bring</h2>
+          </header>
+          <div class="card-grid skills-grid">
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">∑</div>
+              <h3>Statistics &amp; Econometrics</h3>
+              <ul class="tag-list">
+                <li>Regression analysis</li>
+                <li>Hypothesis testing</li>
+                <li>Survey design &amp; sampling</li>
+                <li>Time series</li>
+                <li>Causal inference</li>
+                <li>[Add / remove]</li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">◎</div>
+              <h3>Behavioral &amp; Digital Economics</h3>
+              <ul class="tag-list">
+                <li>Decision-making &amp; biases</li>
+                <li>Nudging &amp; choice architecture</li>
+                <li>Experimental economics</li>
+                <li>Platform &amp; digital markets</li>
+                <li>Consumer behavior</li>
+                <li>[Add / remove]</li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">&lt;/&gt;</div>
+              <h3>Tools &amp; Programming</h3>
+              <ul class="tag-list">
+                <li>[R]</li>
+                <li>[Python (pandas)]</li>
+                <li>[Stata]</li>
+                <li>[SPSS]</li>
+                <li>[Excel (advanced)]</li>
+                <li>[SQL]</li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">◆</div>
+              <h3>Management &amp; Soft Skills</h3>
+              <ul class="tag-list">
+                <li>Project management</li>
+                <li>Data storytelling</li>
+                <li>Report writing</li>
+                <li>Teamwork in multicultural settings</li>
+                <li>[Add / remove]</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section class="section" id="projects">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Projects</p>
+            <h2>Selected work</h2>
+            <p class="section-intro">A few projects from my studies and personal work.</p>
+          </header>
+          <div class="card-grid projects-grid">
+            <!-- Copy one <article class="card project"> ... </article> block to add a project -->
+            <article class="card project reveal">
+              <p class="project-kind">[Master thesis / Research project]</p>
+              <h3>[Project title, for example: The effect of default options on online subscription choices]</h3>
+              <p>
+                [Two or three sentences: the question you asked, the data or method you used,
+                and what you found.]
+              </p>
+              <ul class="tag-list small">
+                <li>[Experiment]</li><li>[R]</li><li>[Behavioral economics]</li>
+              </ul>
+              <a class="project-link" href="#">[Read more →]</a>
+            </article>
+            <article class="card project reveal">
+              <p class="project-kind">[Course project]</p>
+              <h3>[Project title, for example: Survey analysis of consumer trust in e-commerce]</h3>
+              <p>
+                [Two or three sentences: context, method, result. Numbers help, for example
+                "survey of 300 respondents", "model explained 62% of variance".]
+              </p>
+              <ul class="tag-list small">
+                <li>[Survey]</li><li>[Python]</li><li>[Regression]</li>
+              </ul>
+              <a class="project-link" href="#">[View on GitHub →]</a>
+            </article>
+            <article class="card project reveal">
+              <p class="project-kind">[Statistics project]</p>
+              <h3>[Project title, for example: Forecasting monthly sales with time series models]</h3>
+              <p>
+                [Two or three sentences: context, method, result.]
+              </p>
+              <ul class="tag-list small">
+                <li>[Time series]</li><li>[Stata]</li><li>[Forecasting]</li>
+              </ul>
+              <a class="project-link" href="#">[Report (PDF) →]</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EDUCATION ============ -->
+      <section class="section section-alt" id="education">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Education</p>
+            <h2>Academic path</h2>
+          </header>
+          <ol class="timeline">
+            <li class="timeline-item reveal">
+              <p class="timeline-date">[2025] – [2026]</p>
+              <div class="timeline-body">
+                <h3>Master 2, Behavioral Digital Economics and Effective Management (BDEEM)</h3>
+                <p class="timeline-org">Université Marie et Louis Pasteur · Besançon, France</p>
+                <p>
+                  [Key courses, for example: Behavioral Economics, Experimental Methods, Digital
+                  Economy, Econometrics, Management.] [Thesis topic, if any.]
+                </p>
+              </div>
+            </li>
+            <li class="timeline-item reveal">
+              <p class="timeline-date">[2024] – [2025]</p>
+              <div class="timeline-body">
+                <h3>[Master 1, Programme name]</h3>
+                <p class="timeline-org">[University] · [City, Country]</p>
+                <p>[Key courses or achievements. Delete this entry if not applicable.]</p>
+              </div>
+            </li>
+            <li class="timeline-item reveal">
+              <p class="timeline-date">[Year] – [Year]</p>
+              <div class="timeline-body">
+                <h3>[Bachelor / BS] in Statistics</h3>
+                <p class="timeline-org">[University] · [City, Country]</p>
+                <p>[Key courses, final project, grade or honours.]</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section class="section" id="experience">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Experience</p>
+            <h2>Where I have worked</h2>
+          </header>
+          <ol class="timeline">
+            <li class="timeline-item reveal">
+              <p class="timeline-date">[Month Year] – [Month Year]</p>
+              <div class="timeline-body">
+                <h3>[Job title, for example: Data Analyst Intern]</h3>
+                <p class="timeline-org">[Organization] · [City, Country]</p>
+                <ul class="bullets">
+                  <li>[What you did, with a result: "Cleaned and analysed X records to …"]</li>
+                  <li>[Another achievement or responsibility]</li>
+                  <li>[Tools used]</li>
+                </ul>
+              </div>
+            </li>
+            <li class="timeline-item reveal">
+              <p class="timeline-date">[Month Year] – [Month Year]</p>
+              <div class="timeline-body">
+                <h3>[Job title / Volunteer role / Student association]</h3>
+                <p class="timeline-org">[Organization] · [City, Country]</p>
+                <ul class="bullets">
+                  <li>[Responsibility or achievement]</li>
+                  <li>[Responsibility or achievement]</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="section contact" id="contact">
+        <div class="container contact-inner reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>Let's talk</h2>
+          <p class="contact-lead">
+            I am open to internships, research collaborations and conversations about behavioral
+            economics and data. The quickest way to reach me is by email.
+          </p>
+          <a class="btn btn-primary btn-lg" href="mailto:your.email@example.com">your.email@example.com</a>
+          <ul class="contact-links">
+            <li>
+              <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/your-username" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="/cv.pdf" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.6l4.3-4.3 1.4 1.4L12 17.4l-5.7-5.7 1.4-1.4 4.3 4.3V3zM5 19h14v2H5z"/></svg>
+                CV (PDF)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year">2026</span> Namra Khalid Butt</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
