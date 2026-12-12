@@ -54,7 +54,7 @@
         </header>
 
         <figure class="case-figure container">
-          <img src="/projects/supply-chain/overview.jpg" alt="Power BI overview page: total sales €33.05M, 65,752 orders, total profit 3.97M, late delivery 55%, sales trend 2015–2018, orders by delivery status and sales by market." width="1016" height="571" loading="eager" />
+          <img src="/projects/supply-chain/overview.jpg" alt="Power BI overview page: total sales €33.05M, 65,752 orders, total profit 3.97M, late delivery 55%, sales trend from January 2015 to September 2017, orders by delivery status and sales by market." width="1016" height="571" loading="eager" />
           <figcaption>Page 1, executive overview. Screenshot from Power BI Desktop.</figcaption>
         </figure>
 
@@ -84,6 +84,7 @@
               <li><strong>Star schema:</strong> split the flat dataset into a central fact table (FactSales) and dimension tables for dates, products, categories, customers, geography and delivery status, which keeps the report fast on 180,000+ rows.</li>
               <li><strong>DAX measures:</strong> created measures such as Late Delivery %, Average Shipping Delay (real minus scheduled days), Profit Margin % and a 2019 sales target.</li>
               <li><strong>Dashboard pages and visuals:</strong> built the four report pages with their charts, KPI cards, gauges and navigation buttons.</li>
+              <li><strong>Data quality check:</strong> a monthly DAX query showed that from October 2017 every order has a single item (instead of about three) and sales fall by half, a change in how the data was recorded rather than a real drop. I limited the sales trend and the forecast to January 2015 – September 2017.</li>
             </ul>
             <p>The team wrote the strategic report together, including the market analysis, Porter's Five Forces and the 2019 objectives.</p>
           </div>
@@ -97,7 +98,7 @@
           <div class="case-pair">
             <figure class="case-figure">
               <img src="/projects/supply-chain/delivery.jpg" alt="Power BI page Supply Chain Root Cause Analysis: late delivery percentage by market, by customer segment and by product category, and orders by delivery status." width="1016" height="571" loading="lazy" />
-              <figcaption>Page 2, root cause analysis: late deliveries by market, customer segment and product category.</figcaption>
+              <figcaption>Page 2, root cause analysis: late delivery % by market, customer segment and product category.</figcaption>
             </figure>
             <figure class="case-figure">
               <img src="/projects/supply-chain/financial.jpg" alt="Power BI page Sales and Profitability Analysis: profit by product category, sales vs profit scatter, sales by department and top 10 products table." width="1016" height="571" loading="lazy" />
@@ -106,7 +107,7 @@
           </div>
           <figure class="case-figure case-figure-narrow">
             <img src="/projects/supply-chain/forecast.jpg" alt="Power BI page 2019 Forecast and Strategy: sales forecast, gauges comparing late delivery 55% to a 45% goal and profit margin 11% to a 12% goal, and sales vs 2019 target." width="1016" height="571" loading="lazy" />
-            <figcaption>Page 4, 2019 goals: gauges compare today's late delivery rate (55%) and profit margin (11%) with the targets (45% and 12%).</figcaption>
+            <figcaption>Page 4, 2019 goals: a monthly sales forecast to December 2019 (built on data up to September 2017), and gauges comparing today's late delivery rate (55%) and profit margin (11%) with the targets (45% and 12%).</figcaption>
           </figure>
         </section>
 
@@ -141,7 +142,8 @@
           <h2>Critical reflection</h2>
           <div class="case-text">
             <ul class="bullets">
-              <li><strong>The last months of data look incomplete.</strong> Sales drop sharply at the end of 2017, most likely because the dataset stops in early 2018 rather than because of a real collapse. This also pulls down the sales forecast, so the 2019 sales figures should be read with caution.</li>
+              <li><strong>Check the data before trusting a trend.</strong> Our first version showed sales collapsing at the end of 2017. Checking orders and items per month showed the data itself changed from October 2017, so I excluded those months from the trend and the forecast. The totals (sales, profit, late delivery) still cover the whole period.</li>
+              <li><strong>The forecast is a simple projection.</strong> It uses Power BI's built-in exponential smoothing on 33 months of sales, with a wide 95% confidence band; it is a planning aid, not a prediction.</li>
               <li><strong>The targets are our proposals.</strong> The 45% late delivery and 12% margin goals were set by our team; they have not been tested with the company.</li>
               <li><strong>A recommendation without a cost.</strong> Renegotiating shipping contracts may cost money; a next step would be to estimate that cost against the value of fewer late orders.</li>
             </ul>
