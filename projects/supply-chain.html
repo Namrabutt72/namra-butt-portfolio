@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supply chain and sales performance dashboard | Namra Khalid Butt</title>
+    <meta
+      name="description"
+      content="Case study: a Power BI dashboard with a star schema and DAX measures to monitor sales, profit and late deliveries across 180,519 order lines of a global e-commerce company (2015–2018)."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f1d22" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <nav class="nav container" aria-label="Main">
+        <a class="nav-brand" href="/">Namra Khalid Butt</a>
+        <a class="back-link" href="/#projects">All projects</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="case-hero container">
+          <p class="project-kind">Visualization and Reporting Data Tools course, M2 BDEEM, 2026</p>
+          <h1>Why are more than half of the orders late? A supply chain dashboard in Power BI</h1>
+          <p class="case-lead">
+            A Power BI dashboard that monitors the sales, profit and delivery performance of a global
+            e-commerce company over 2015–2018, built to find what drives late deliveries and to set
+            measurable goals for 2019.
+          </p>
+
+          <dl class="case-meta">
+            <div><dt>Type</dt><dd>Group 9, team of 4 (Namra, Yixian, Kawter, Maroua)</dd></div>
+            <div><dt>My part</dt><dd>Data cleaning, star schema, DAX measures and dashboard pages</dd></div>
+            <div><dt>Tools</dt><dd>Power BI Desktop, Power Query, DAX</dd></div>
+            <div><dt>Data</dt><dd>180,519 order lines from a public supply chain dataset, 2015–2018</dd></div>
+          </dl>
+
+          <ul class="case-stats" aria-label="Key numbers">
+            <li><strong>€33.05M</strong><span>total sales</span></li>
+            <li><strong>10.8%</strong><span>profit margin (€3.97M profit)</span></li>
+            <li><strong>55%</strong><span>of orders at risk of late delivery</span></li>
+            <li><strong>4</strong><span>dashboard pages, from overview to 2019 goals</span></li>
+          </ul>
+        </header>
+
+        <figure class="case-figure container">
+          <img src="/projects/supply-chain/overview.jpg" alt="Power BI overview page: total sales €33.05M, 65,752 orders, total profit 3.97M, late delivery 55%, sales trend 2015–2018, orders by delivery status and sales by market." width="1016" height="571" loading="eager" />
+          <figcaption>Page 1, executive overview. Screenshot from Power BI Desktop.</figcaption>
+        </figure>
+
+        <section class="case-section container">
+          <h2>Context and objective</h2>
+          <div class="case-text">
+            <p>
+              The company sells sports and lifestyle products worldwide (Europe, Latin America, Pacific
+              Asia, North America and Africa). Sales were healthy, but delivery was not: more than half
+              of the orders were flagged as at risk of arriving late, in a market where customers can
+              switch to a competitor at no cost.
+            </p>
+            <p>
+              Our question: <strong>where do late deliveries come from, and which goals should the
+              company set for 2019?</strong> The audience is the company's management, so the
+              dashboard had to move from "what happened" to "why" to "what next".
+            </p>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>My contribution</h2>
+          <div class="case-text">
+            <p>I built the data side of the project, from the raw table to the dashboard:</p>
+            <ul class="bullets">
+              <li><strong>Data cleaning in Power Query:</strong> converted the order and shipping dates to date/time format so that time intelligence and the forecast would work.</li>
+              <li><strong>Star schema:</strong> split the flat dataset into a central fact table (FactSales) and dimension tables for dates, products, categories, customers, geography and delivery status, which keeps the report fast on 180,000+ rows.</li>
+              <li><strong>DAX measures:</strong> created measures such as Late Delivery %, Average Shipping Delay (real minus scheduled days), Profit Margin % and a 2019 sales target.</li>
+              <li><strong>Dashboard pages and visuals:</strong> built the four report pages with their charts, KPI cards, gauges and navigation buttons.</li>
+            </ul>
+            <p>The team wrote the strategic report together, including the market analysis, Porter's Five Forces and the 2019 objectives.</p>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>The dashboard</h2>
+          <div class="case-text">
+            <p>Four pages that follow the order of a management meeting: what happened, why, where the money is, and what to aim for.</p>
+          </div>
+          <div class="case-pair">
+            <figure class="case-figure">
+              <img src="/projects/supply-chain/delivery.jpg" alt="Power BI page Supply Chain Root Cause Analysis: late delivery percentage by market, by customer segment and by product category, and orders by delivery status." width="1016" height="571" loading="lazy" />
+              <figcaption>Page 2, root cause analysis: late deliveries by market, customer segment and product category.</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <img src="/projects/supply-chain/financial.jpg" alt="Power BI page Sales and Profitability Analysis: profit by product category, sales vs profit scatter, sales by department and top 10 products table." width="1016" height="571" loading="lazy" />
+              <figcaption>Page 3, sales and profitability by category, department and product.</figcaption>
+            </figure>
+          </div>
+          <figure class="case-figure case-figure-narrow">
+            <img src="/projects/supply-chain/forecast.jpg" alt="Power BI page 2019 Forecast and Strategy: sales forecast, gauges comparing late delivery 55% to a 45% goal and profit margin 11% to a 12% goal, and sales vs 2019 target." width="1016" height="571" loading="lazy" />
+            <figcaption>Page 4, 2019 goals: gauges compare today's late delivery rate (55%) and profit margin (11%) with the targets (45% and 12%).</figcaption>
+          </figure>
+        </section>
+
+        <section class="case-section container">
+          <h2>What we found and recommended</h2>
+          <div class="case-text">
+            <ul class="bullets">
+              <li><strong>Sales are stable, delivery is the weak point.</strong> €33.05M in sales with a 10.8% margin, but 55% of orders are at risk of being late and only about 18% arrive on time.</li>
+              <li><strong>The problem is everywhere.</strong> Late delivery rates are close to 55% in every market and every customer segment, which points to the shipping process rather than one region or customer group.</li>
+              <li><strong>Three goals for 2019:</strong> cut the late delivery rate from 55% to 45% by renegotiating the worst-performing shipping tier, raise the profit margin to 12% by dropping low-margin products, and grow sales by 10% in the Consumer segment in Latin America.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section container" id="documents">
+          <h2>Project documents</h2>
+          <div class="case-text">
+            <ul class="doc-list">
+              <li>
+                <a href="/projects/supply-chain/Supply_chain_report.pdf" target="_blank" rel="noopener">Strategic audit report (5 pages)</a>
+                <span>PDF. Executive summary, market and competitive analysis, root causes, 2019 objectives and method.</span>
+              </li>
+              <li>
+                <a href="/projects/supply-chain/Group_9_Power_BI.pbix" download>Power BI dashboard file</a>
+                <span>PBIX, 18 MB. Opens in Power BI Desktop (free).</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>Critical reflection</h2>
+          <div class="case-text">
+            <ul class="bullets">
+              <li><strong>The last months of data look incomplete.</strong> Sales drop sharply at the end of 2017, most likely because the dataset stops in early 2018 rather than because of a real collapse. This also pulls down the sales forecast, so the 2019 sales figures should be read with caution.</li>
+              <li><strong>The targets are our proposals.</strong> The 45% late delivery and 12% margin goals were set by our team; they have not been tested with the company.</li>
+              <li><strong>A recommendation without a cost.</strong> Renegotiating shipping contracts may cost money; a next step would be to estimate that cost against the value of fewer late orders.</li>
+            </ul>
+            <h3 class="case-subhead">What I learned</h3>
+            <p>
+              Why a star schema matters for performance and for clear DAX, how to choose the right
+              level of detail (counting a late order once, not once per item), and that a dashboard
+              is most useful when each page answers one management question.
+            </p>
+          </div>
+        </section>
+
+        <nav class="case-next container" aria-label="More projects">
+          <a class="btn btn-ghost" href="/#projects">Back to all projects</a>
+          <a class="btn btn-primary" href="/projects/airbnb.html">Next: Airbnb Paris case study</a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year">2026</span> Namra Khalid Butt</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/case.js"></script>
+  </body>
+</html>

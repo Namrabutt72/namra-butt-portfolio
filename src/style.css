@@ -351,3 +351,5 @@ img, svg { display: block; max-width: 100%; }
 .doc-list a { font-weight: 700; font-size: 1.05rem; }
 .doc-list span { color: var(--muted); font-size: .92rem; }
 .case-figure-cert { max-width: 30rem; margin-left: 0; }
+.cover-photo { padding: 0; }
+.cover-photo img { width: 100%; height: auto; display: block; }
