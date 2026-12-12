@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apocia consulting review | Namra Khalid Butt</title>
+    <meta
+      name="description"
+      content="Case study: why more contacts did not become more hires on Apocia, a pharmacy staffing platform, and a 90-day fix built on behavioral economics and a Power BI KPI dashboard."
+    />
+    <meta property="og:image" content="/projects/apocia/cover.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f1d22" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <nav class="nav container" aria-label="Main">
+        <a class="nav-brand" href="/">Namra Khalid Butt</a>
+        <a class="back-link" href="/#projects">All projects</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="case-hero container">
+          <p class="project-kind">Neuromarketing and behavioral economics course, M2 BDEEM, December 2026</p>
+          <h1>More activity, lower conversion: fixing Apocia's hiring funnel</h1>
+          <p class="case-lead">
+            Apocia connects pharmacies with pharmacy staff for short shifts. In one month, contacts
+            between the two sides grew by 50%, but hires grew by only 20%. Our team found out why,
+            redesigned the key screens using behavioral economics, and built a Power BI dashboard
+            to measure the fix.
+          </p>
+
+          <dl class="case-meta">
+            <div><dt>Type</dt><dd>Consulting challenge, team of 5</dd></div>
+            <div><dt>Tools</dt><dd>Power BI, Excel, PowerPoint, Claude, ChatGPT</dd></div>
+            <div><dt>Methods</dt><dd>Journey mapping, controlled tests, issue log, KPI design, A/B test sizing</dd></div>
+            <!-- MY ROLE: replace the text below with what you personally did -->
+            <div><dt>My part</dt><dd>[Your role in the team]</dd></div>
+          </dl>
+
+          <ul class="case-stats" aria-label="Key numbers">
+            <li><strong>+50%</strong><span>contacts (180 to 270)</span></li>
+            <li><strong>+20%</strong><span>hires (30 to 36)</span></li>
+            <li><strong>16.7% → 13.3%</strong><span>contact-to-hire conversion</span></li>
+            <li><strong>129</strong><span>issues logged, 45 high severity</span></li>
+          </ul>
+        </header>
+
+        <figure class="case-figure container">
+          <img src="/projects/apocia/cover.jpg" alt="Title slide: More activity, lower conversion. Contacts rose from 180 to 270 while hires rose from 30 to 36." width="1600" height="900" loading="eager" />
+        </figure>
+
+        <section class="case-section container">
+          <h2>Context and objective</h2>
+          <div class="case-text">
+            <p>
+              Between Month 1 and Month 2, everything on the platform grew: registered candidates
+              (+20%), completed profiles (+65%), daily active pharmacies (+50%) and contacts (+50%).
+              But hires grew least. Out of every 30 contacts, Month 1 produced 5 hires and Month 2
+              only 4.
+            </p>
+            <p>
+              The question from the brief: <strong>why are more contacts not turning into more
+              hires, and what should Apocia do in the next 90 days?</strong>
+            </p>
+          </div>
+          <figure class="case-figure">
+            <img src="/projects/apocia/symptom.jpg" alt="Slide comparing Month 1 and Month 2: both sides grow, but hires grow least." width="1600" height="900" loading="lazy" />
+            <figcaption>Source: the six figures in the course brief (Month 1 vs Month 2). A comparison, not a proof of cause.</figcaption>
+          </figure>
+        </section>
+
+        <section class="case-section container">
+          <h2>How we worked</h2>
+          <ol class="case-steps">
+            <li>
+              <h3>Walked both journeys</h3>
+              <p>We used the platform as a candidate and as a pharmacy, on desktop and mobile, from sign-up to after the shift.</p>
+            </li>
+            <li>
+              <h3>Tested the matching</h3>
+              <p>With one test candidate, we changed one factor at a time (role, distance, software, dates) to see what the match score really uses.</p>
+            </li>
+            <li>
+              <h3>Logged every issue</h3>
+              <p>129 issues after removing duplicates, each sorted by journey stage and severity: high (blocks a task or a hire), medium or low.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="case-section container">
+          <h2>What we found</h2>
+          <div class="case-text">
+            <p>
+              <strong>Serious issues pile up right before the first hire.</strong> 67% of the
+              high-severity issues (30 of 45) sit between sign-up and the first hire. For example,
+              the two required documents (CV and diploma) added 0% to the profile score, and
+              nothing told candidates what was missing.
+            </p>
+          </div>
+          <figure class="case-figure">
+            <img src="/projects/apocia/dashboard-issues.jpg" alt="Power BI page 'Where it breaks': 129 issues, 45 high severity, 67% of them between onboarding and the hire, with a bar chart by journey stage." width="1600" height="917" loading="lazy" />
+            <figcaption>From our Power BI dashboard: issues by journey stage and severity.</figcaption>
+          </figure>
+
+          <div class="case-text">
+            <p>
+              <strong>The match score ignores who you are and where you live.</strong> In our
+              controlled test, the score ignored the candidate's role (a pharmacy technician was
+              still matched to a pharmacist post she cannot legally fill, at 90%) and distance (a
+              need 553 km away was still shown). This is a likely reason contacts do not become
+              hires.
+            </p>
+          </div>
+          <figure class="case-figure">
+            <img src="/projects/apocia/match-test.jpg" alt="Controlled test slide: changing role or distance is ignored by the match score; software and dates are counted." width="1600" height="900" loading="lazy" />
+            <figcaption>Team test with 1 candidate and 5 needs, changing one factor at a time. It shows that the matching fails, not how often.</figcaption>
+          </figure>
+        </section>
+
+        <section class="case-section container">
+          <h2>What we recommended</h2>
+          <div class="case-text">
+            <p>Three fixes, each based on a behavioral principle and each with a measure of success:</p>
+            <ul class="bullets">
+              <li><strong>Explainable matching.</strong> Match on role and distance, and show why a candidate scores 92%, so pharmacies can trust the ranking and confirm on one screen.</li>
+              <li><strong>A guided, verified profile.</strong> Import the CV, show a checklist where each step adds 20%, and start with progress already made (goal-gradient effect, endowed progress, present bias).</li>
+              <li><strong>Close the loop after the hire.</strong> Both sides confirm the shift, then pay, review and rebook favourites. The North Star becomes completed shifts per month, not contacts.</li>
+            </ul>
+          </div>
+          <div class="case-pair">
+            <figure class="case-figure">
+              <img src="/projects/apocia/candidate-redesign.jpg" alt="Candidate profile redesign with a checklist and CV import." width="1600" height="900" loading="lazy" />
+              <figcaption>Candidate side: a profile that shows what is left to do.</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <img src="/projects/apocia/pharmacy-redesign.jpg" alt="Pharmacy decision screen redesign with ranked applicants and a score that explains itself." width="1600" height="900" loading="lazy" />
+              <figcaption>Pharmacy side: a score that shows its reasons.</figcaption>
+            </figure>
+          </div>
+          <div class="case-text">
+            <p>
+              We also set a rule for persuasion: use only what is true. No fake urgency alarms, no
+              score without its reasons and no pre-ticked boxes.
+            </p>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>How to measure it</h2>
+          <div class="case-text">
+            <p>
+              We built a Power BI KPI dashboard with 12 KPIs, each with a definition, formula,
+              segment, review cadence, owner and 90-day target. Only 3 were tracked when we started.
+              The dashboard also includes a simulated Day-90 view showing how the team would steer
+              once tracking is in place.
+            </p>
+          </div>
+          <figure class="case-figure">
+            <img src="/projects/apocia/dashboard-overview.jpg" alt="Power BI overview page: profile completion 55%, pharmacy DAU/MAU 25%, contacts per active pharmacy 0.75, contact-to-hire conversion 13.3%." width="1600" height="917" loading="lazy" />
+            <figcaption>Dashboard overview: every count grew, but hires grew least.</figcaption>
+          </figure>
+          <div class="case-text">
+            <p>
+              Two months of data cannot prove a cause, so we designed an A/B test for the profile
+              redesign: to detect a lift in completion from 40% to 55% (α = 0.05, 80% power), we need
+              173 new candidates per group, 346 in total, about 8 weeks of sign-ups.
+            </p>
+          </div>
+          <figure class="case-figure">
+            <img src="/projects/apocia/ab-test.jpg" alt="A/B test design slide: 173 per group, 346 total, about 8 weeks." width="1600" height="900" loading="lazy" />
+            <figcaption>Proposed test design. The weekly sign-up rate is an assumption for illustration.</figcaption>
+          </figure>
+        </section>
+
+        <section class="case-section container" id="contribution">
+          <h2>My contribution</h2>
+          <div class="case-text">
+            <!-- MY ROLE: describe what YOU did, in the first person, e.g. "I built the Power BI dashboard..." -->
+            <p>[Your personal contribution, and what the rest of the team did]</p>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>Deliverables and outcome</h2>
+          <div class="case-text">
+            <ul class="bullets">
+              <li>A 20-slide consulting review with recommendations and a 90-day plan.</li>
+              <li>A Power BI KPI dashboard (5 pages) and a KPI workbook with the full issue log and KPI definitions.</li>
+              <li>A prototype of the redesigned screens.</li>
+            </ul>
+            <p>
+              These are proposals: the recommendations have not been implemented, so no effect on
+              hires has been measured.
+            </p>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>How we used AI</h2>
+          <div class="case-text">
+            <p>
+              We used Claude for analysis, slides, the workbook and the prototype, and ChatGPT to
+              check each draft against the brief. Our team ran all the tests and checked all the
+              numbers ourselves.
+            </p>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>Critical reflection</h2>
+          <div class="case-text">
+            <ul class="bullets">
+              <li>We used test accounts on the course platform, not real users, so our findings show where the journey breaks, not how often.</li>
+              <li>The matching test used one candidate profile, and our personas still need to be checked in interviews.</li>
+              <li>Targets are provisional until the new KPIs can be measured.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h3 class="case-subhead">What I learned</h3>
+          <div class="case-text">
+            <p>
+              Activity is not value. A growing number can hide a falling conversion rate, and the
+              right metric (completed shifts rather than contacts) changes which problem you fix
+              first. I also learned to separate what our evidence shows from what it cannot prove
+              yet, and to size an experiment before recommending a change.
+            </p>
+          </div>
+        </section>
+
+        <nav class="case-next container" aria-label="More projects">
+          <a class="btn btn-ghost" href="/#projects">Back to all projects</a>
+          <a class="btn btn-primary" href="/#contact">Contact me</a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year">2026</span> Namra Khalid Butt</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/case.js"></script>
+  </body>
+</html>

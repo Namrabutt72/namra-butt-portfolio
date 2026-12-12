@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What drives Airbnb prices in Paris? | Namra Khalid Butt</title>
+    <meta
+      name="description"
+      content="Case study: a descriptive and regression analysis in R of 45,657 Paris Airbnb listings, measuring how much location and room type explain nightly prices."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f1d22" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <nav class="nav container" aria-label="Main">
+        <a class="nav-brand" href="/">Namra Khalid Butt</a>
+        <a class="back-link" href="/#projects">All projects</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="case-hero container">
+          <p class="project-kind">Data Analysis and Software course, M1 BDEEM, January 2026</p>
+          <h1>What drives Airbnb prices in Paris?</h1>
+          <p class="case-lead">
+            A descriptive and regression analysis in R of 45,657 Paris listings, to measure how
+            much location and room type explain the price of a night.
+          </p>
+
+          <dl class="case-meta">
+            <div><dt>Type</dt><dd>Individual project, supervised by Emmanuel Peterle</dd></div>
+            <div><dt>Tools</dt><dd>R (tidyverse, ggplot2, fastDummies, stargazer)</dd></div>
+            <div><dt>Methods</dt><dd>Data cleaning, descriptive statistics, correlation, linear regression</dd></div>
+            <div><dt>Data</dt><dd>Public Airbnb Paris listings dataset (Kaggle)</dd></div>
+          </dl>
+
+          <ul class="case-stats" aria-label="Key numbers">
+            <li><strong>45,657</strong><span>listings analysed</span></li>
+            <li><strong>9% → 13%</strong><span>price variation explained (R²) when room type is added</span></li>
+            <li><strong>+$33</strong><span>per night in Louvre vs Batignolles-Monceau</span></li>
+            <li><strong>0.07</strong><span>correlation between rating and price</span></li>
+          </ul>
+        </header>
+
+        <section class="case-section container">
+          <h2>Context and objective</h2>
+          <div class="case-text">
+            <p>
+              Paris is one of the most active Airbnb markets in Europe, and nightly prices vary
+              widely, even within the same city. Knowing what explains these differences matters
+              to hosts setting a price, to visitors comparing options, and to policymakers who
+              follow tourism pressure on housing.
+            </p>
+            <p>
+              My research question: <strong>to what extent do location (neighbourhood) and the
+              type of accommodation (room type) explain differences in Airbnb prices in Paris?</strong>
+            </p>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>What I did</h2>
+          <div class="case-text">
+            <p>This was an individual project: I prepared the data, ran the analysis in R and wrote the 12-page report.</p>
+          </div>
+          <ol class="case-steps">
+            <li>
+              <h3>Prepared the data</h3>
+              <p>Kept Paris listings and four variables (price, neighbourhood, room type, review score), removed rows with missing values, and kept prices between $30 and $300 to focus on typical listings.</p>
+            </li>
+            <li>
+              <h3>Described the market</h3>
+              <p>Compared average and median prices by room type and by neighbourhood, and checked the correlation between review scores and price.</p>
+            </li>
+            <li>
+              <h3>Built two regression models</h3>
+              <p>Model 1 uses neighbourhood only; Model 2 adds room type. Comparing them shows what room type adds beyond location.</p>
+            </li>
+          </ol>
+          <div class="case-text">
+            <pre class="code"><code># Model 2: location + room type (reference: Batignolles-Monceau, Entire place)
+airbnb_paris = airbnb_paris %>% dummy_cols(select_columns = "room_type")
+reg2 = lm(price ~ ., data = reg2_data)
+stargazer(reg1, reg2, type = "html", out = "regressionComparison.html")</code></pre>
+            <p class="code-caption">An extract from my R script. <a href="/projects/airbnb/Airbnb_Paris_analysis.R" download>Download the full script</a>.</p>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>What I found</h2>
+
+          <div class="case-text">
+            <p>
+              <strong>Room type creates clear price levels.</strong> Hotel rooms are the most
+              expensive, followed by entire places; private and shared rooms sit at the bottom of
+              the market. Entire places make up most of the listings.
+            </p>
+          </div>
+          <div class="table-wrap case-text">
+            <table>
+              <caption>Price per night in US dollars by room type, after cleaning (n = 45,657)</caption>
+              <thead><tr><th scope="col">Room type</th><th scope="col">Average</th><th scope="col">Median</th><th scope="col">Listings</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Hotel room</th><td>$136.0</td><td>$124</td><td>712</td></tr>
+                <tr><th scope="row">Entire place</th><td>$95.2</td><td>$80</td><td>40,065</td></tr>
+                <tr><th scope="row">Private room</th><td>$64.4</td><td>$53</td><td>4,723</td></tr>
+                <tr><th scope="row">Shared room</th><td>$53.7</td><td>$44</td><td>157</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="case-pair">
+            <figure class="case-figure">
+              <img src="/projects/airbnb/room-type.png" alt="Box plot of price per night by room type: hotel rooms highest, then entire places, private rooms and shared rooms." width="1200" height="900" loading="lazy" />
+              <figcaption>Price per night by room type, listings priced $30 to $300.</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <img src="/projects/airbnb/neighbourhood.png" alt="Box plot of price per night in the 10 neighbourhoods with the most listings, from Ménilmontant (lowest) to Temple (highest)." width="1200" height="900" loading="lazy" />
+              <figcaption>Price in the 10 neighbourhoods with the most listings.</figcaption>
+            </figure>
+          </div>
+
+          <div class="case-text">
+            <p>
+              <strong>Central districts charge a premium.</strong> Louvre and Élysée have the highest
+              average prices ($122 per night), followed by Hôtel-de-Ville, Luxembourg and
+              Palais-Bourbon.
+            </p>
+            <p>
+              <strong>Ratings barely move prices.</strong> The correlation between review score and
+              price is 0.07. Most listings are rated highly, so a good rating looks like a baseline
+              rather than something hosts can charge more for.
+            </p>
+          </div>
+          <figure class="case-figure case-figure-narrow">
+            <img src="/projects/airbnb/reputation.png" alt="Scatter plot of review score against price for a random sample of 2,000 listings, with an almost flat trend line." width="1200" height="900" loading="lazy" />
+            <figcaption>Review score vs price, random sample of 2,000 listings. The trend line is almost flat.</figcaption>
+          </figure>
+        </section>
+
+        <section class="case-section container">
+          <h2>Regression results</h2>
+          <div class="table-wrap case-text">
+            <table>
+              <caption>Dependent variable: price per night in US dollars. Selected coefficients; all significant at p &lt; 0.01.</caption>
+              <thead><tr><th scope="col"></th><th scope="col">Model 1: location</th><th scope="col">Model 2: location + room type</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Louvre</th><td>+33.1</td><td>+32.1</td></tr>
+                <tr><th scope="row">Élysée</th><td>+32.5</td><td>+31.4</td></tr>
+                <tr><th scope="row">Ménilmontant</th><td>−18.8</td><td>−17.6</td></tr>
+                <tr><th scope="row">Buttes-Chaumont</th><td>−16.4</td><td>−14.8</td></tr>
+                <tr><th scope="row">Hotel room</th><td>–</td><td>+33.7</td></tr>
+                <tr><th scope="row">Private room</th><td>–</td><td>−29.2</td></tr>
+                <tr><th scope="row">Shared room</th><td>–</td><td>−41.1</td></tr>
+                <tr class="row-total"><th scope="row">R²</th><td>0.090</td><td>0.130</td></tr>
+              </tbody>
+            </table>
+            <p class="code-caption">Reference categories: Batignolles-Monceau (location) and Entire place (room type). 45,657 observations.</p>
+          </div>
+          <div class="case-text">
+            <p>
+              Both location and room type have significant effects. A listing in Louvre costs about
+              $33 more per night than one in Batignolles-Monceau, and a private room about $29 less
+              than an entire place in the same neighbourhood. Location alone explains
+              9% of the variation in prices; adding room type adds 4 more points, to 13%.
+            </p>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>Deliverables</h2>
+          <div class="case-text">
+            <ul class="bullets">
+              <li>A 12-page report with the research design, method, results and conclusion.</li>
+              <li>A reproducible R script, from data import to regression tables exported with stargazer.</li>
+              <li>Five charts and three summary tables.</li>
+            </ul>
+            <div class="case-downloads">
+              <a class="btn btn-primary" href="/projects/airbnb/Airbnb_Paris_report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a>
+              <a class="btn btn-ghost" href="/projects/airbnb/Airbnb_Paris_analysis.R" download>Download the R script</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>Critical reflection</h2>
+          <div class="case-text">
+            <ul class="bullets">
+              <li><strong>Most of the variation is still unexplained.</strong> Even with both factors, the model explains 13% of price differences. Size, amenities, number of guests and exact location are not in the model.</li>
+              <li><strong>My cleaning choices shape the results.</strong> Keeping prices between $30 and $300 removes extreme listings, so the findings describe typical listings, not the luxury end of the market.</li>
+              <li><strong>Associations, not causes.</strong> The coefficients show price differences between groups; they do not prove that location or room type alone causes them.</li>
+            </ul>
+            <h3 class="case-subhead">What I would do next</h3>
+            <p>
+              Model the logarithm of price (prices are skewed), add listing size and amenities, and
+              test the review score inside the regression rather than only through a correlation.
+            </p>
+          </div>
+        </section>
+
+        <nav class="case-next container" aria-label="More projects">
+          <a class="btn btn-ghost" href="/#projects">Back to all projects</a>
+          <a class="btn btn-primary" href="/projects/apocia.html">Next: Apocia case study</a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year">2026</span> Namra Khalid Butt</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/case.js"></script>
+  </body>
+</html>

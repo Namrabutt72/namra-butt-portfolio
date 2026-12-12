@@ -46,17 +46,3 @@ const sectionObserver = new IntersectionObserver(
   { rootMargin: '-45% 0px -50% 0px' },
 )
 document.querySelectorAll('main section[id]').forEach((s) => sectionObserver.observe(s))
-
-// Fade sections in as they scroll into view
-const revealObserver = new IntersectionObserver(
-  (entries, obs) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible')
-        obs.unobserve(entry.target)
-      }
-    })
-  },
-  { threshold: 0.12 },
-)
-document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
