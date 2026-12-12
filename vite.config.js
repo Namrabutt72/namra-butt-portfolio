@@ -14,6 +14,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         apocia: resolve(import.meta.dirname, 'projects/apocia.html'),
         airbnb: resolve(import.meta.dirname, 'projects/airbnb.html'),
+        trustShield: resolve(import.meta.dirname, 'projects/trust-shield.html'),
       },
     },
   },

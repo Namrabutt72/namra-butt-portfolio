@@ -346,3 +346,8 @@ img, svg { display: block; max-width: 100%; }
 .code-caption { color: var(--muted); font-size: .88rem; }
 .case-figure-narrow { max-width: 46rem; margin-left: 0; }
 .case-downloads { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.doc-list li { display: flex; flex-direction: column; padding: .9rem 0; border-top: 1px solid var(--line); }
+.doc-list li:last-child { border-bottom: 1px solid var(--line); }
+.doc-list a { font-weight: 700; font-size: 1.05rem; }
+.doc-list span { color: var(--muted); font-size: .92rem; }
+.case-figure-cert { max-width: 30rem; margin-left: 0; }
