@@ -47,26 +47,3 @@ const sectionObserver = new IntersectionObserver(
 )
 document.querySelectorAll('main section[id]').forEach((s) => sectionObserver.observe(s))
 
-// Copy email buttons
-document.querySelectorAll('.copy-email').forEach((btn) => {
-  const label = btn.querySelector('.copy-label')
-  btn.addEventListener('click', async () => {
-    const email = btn.dataset.email
-    try {
-      await navigator.clipboard.writeText(email)
-    } catch {
-      const field = document.createElement('textarea')
-      field.value = email
-      document.body.appendChild(field)
-      field.select()
-      document.execCommand('copy')
-      field.remove()
-    }
-    label.textContent = 'Email copied'
-    btn.classList.add('is-copied')
-    setTimeout(() => {
-      label.textContent = 'Copy email'
-      btn.classList.remove('is-copied')
-    }, 2000)
-  })
-})

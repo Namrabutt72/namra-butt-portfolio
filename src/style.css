@@ -124,7 +124,8 @@ button.btn { font-family: inherit; cursor: pointer; }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 .contact-actions-center { justify-content: center; margin-top: 0; }
-.copy-email.is-copied { border-color: var(--data); color: var(--data); }
+@media (max-width: 480px) { .contact-actions-center .btn-lg { width: 100%; padding: .9rem 1rem; font-size: .97rem; } }
+
 
 /* ============ Hero ============ */
 .hero { padding: clamp(3rem, 7vw, 6rem) 0 clamp(3.5rem, 7vw, 6rem); }
