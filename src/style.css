@@ -117,6 +117,14 @@ img, svg { display: block; max-width: 100%; }
 .btn-ghost { border-color: var(--line); color: var(--heading); }
 .btn-ghost:hover { border-color: var(--muted); color: var(--heading); }
 .btn-lg { padding: 1rem 1.9rem; font-size: 1.05rem; }
+button.btn { font-family: inherit; cursor: pointer; }
+.btn-ghost { background: transparent; }
+.btn-sm { padding: .55rem 1rem; font-size: .92rem; }
+.btn-icon { width: 1.1em; height: 1.1em; margin-right: .5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.contact-actions-center { justify-content: center; margin-top: 0; }
+.copy-email.is-copied { border-color: var(--data); color: var(--data); }
 
 /* ============ Hero ============ */
 .hero { padding: clamp(3rem, 7vw, 6rem) 0 clamp(3.5rem, 7vw, 6rem); }
@@ -261,7 +269,8 @@ img, svg { display: block; max-width: 100%; }
 .contact-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 1rem; margin-bottom: 2rem; text-align: left; }
 .contact-grid li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; overflow-wrap: break-word; }
 .contact-label { display: block; color: var(--muted); font-size: .85rem; }
-.contact-grid a, .contact-grid span:not(.contact-label) { color: var(--heading); font-weight: 600; }
+.contact-grid a, .contact-grid span:not(.contact-label) { color: var(--heading); font-weight: 600; text-decoration: none; }
+.contact-grid a:hover { color: var(--accent); }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 1.5rem 0; font-size: .9rem; color: var(--muted); }
