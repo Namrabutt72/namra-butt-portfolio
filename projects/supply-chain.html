@@ -85,6 +85,7 @@
               <li><strong>DAX measures:</strong> created measures such as Late Delivery %, Average Shipping Delay (real minus scheduled days), Profit Margin % and a 2019 sales target.</li>
               <li><strong>Dashboard pages and visuals:</strong> built the four report pages with their charts, KPI cards, gauges and navigation buttons.</li>
               <li><strong>Data quality check:</strong> a monthly DAX query showed that from October 2017 every order has a single item (instead of about three) and sales fall by half, a change in how the data was recorded rather than a real drop. I limited the sales trend and the forecast to January 2015 – September 2017.</li>
+              <li><strong>Fixing the 2019 target:</strong> the original target card compared January 2018 alone (the only 2018 month in the data) with a goal of +8% on that month, shown in the wrong format. I rebuilt the measure as 2016 sales (the last full year before the data change) plus 10%, matching the growth objective in our report: 12.30M in 2016 against a 2019 target of 13.53M.</li>
             </ul>
             <p>The team wrote the strategic report together, including the market analysis, Porter's Five Forces and the 2019 objectives.</p>
           </div>
@@ -106,8 +107,8 @@
             </figure>
           </div>
           <figure class="case-figure case-figure-narrow">
-            <img src="/projects/supply-chain/forecast.jpg" alt="Power BI page 2019 Forecast and Strategy: sales forecast, gauges comparing late delivery 55% to a 45% goal and profit margin 11% to a 12% goal, and sales vs 2019 target." width="1016" height="571" loading="lazy" />
-            <figcaption>Page 4, 2019 goals: a monthly sales forecast to December 2019 (built on data up to September 2017), and gauges comparing today's late delivery rate (55%) and profit margin (11%) with the targets (45% and 12%).</figcaption>
+            <img src="/projects/supply-chain/forecast.jpg" alt="Power BI page 2019 Forecast and Strategy: sales forecast, gauges comparing late delivery 55% to a 45% goal and profit margin 11% to a 12% goal, and 2016 sales of 12.30M against a 2019 target of 13.53M." width="1016" height="571" loading="lazy" />
+            <figcaption>Page 4, 2019 goals: 2016 sales (12.30M) against the 2019 sales target of +10% (13.53M), a monthly sales forecast to December 2019 (built on data up to September 2017), and gauges comparing today's late delivery rate (55%) and profit margin (11%) with the targets (45% and 12%).</figcaption>
           </figure>
         </section>
 
@@ -144,7 +145,7 @@
             <ul class="bullets">
               <li><strong>Check the data before trusting a trend.</strong> Our first version showed sales collapsing at the end of 2017. Checking orders and items per month showed the data itself changed from October 2017, so I excluded those months from the trend and the forecast. The totals (sales, profit, late delivery) still cover the whole period.</li>
               <li><strong>The forecast is a simple projection.</strong> It uses Power BI's built-in exponential smoothing on 33 months of sales, with a wide 95% confidence band; it is a planning aid, not a prediction.</li>
-              <li><strong>The targets are our proposals.</strong> The 45% late delivery and 12% margin goals were set by our team; they have not been tested with the company.</li>
+              <li><strong>The targets are our proposals.</strong> The 45% late delivery, 12% margin and +10% sales goals were set by our team; they have not been tested with the company.</li>
               <li><strong>A recommendation without a cost.</strong> Renegotiating shipping contracts may cost money; a next step would be to estimate that cost against the value of fewer late orders.</li>
             </ul>
             <h3 class="case-subhead">What I learned</h3>
