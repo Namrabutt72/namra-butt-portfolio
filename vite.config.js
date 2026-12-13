@@ -16,6 +16,7 @@ export default defineConfig({
         airbnb: resolve(import.meta.dirname, 'projects/airbnb.html'),
         trustShield: resolve(import.meta.dirname, 'projects/trust-shield.html'),
         supplyChain: resolve(import.meta.dirname, 'projects/supply-chain.html'),
+    nutrinova: resolve(import.meta.dirname, 'projects/nutrinova.html'),
       },
     },
   },

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NutriNova Foods: one audited data model for procurement decisions | Namra Khalid Butt</title>
+    <meta
+      name="description"
+      content="Case study: auditing 15 simulated source files, logging 25 data issues and building a star-schema Power BI model with 10 KPIs, a price-shock simulator and a supplier risk score for a food manufacturer's 2027–2032 procurement plan."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f1d22" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <nav class="nav container" aria-label="Main">
+        <a class="nav-brand" href="/">Namra Khalid Butt</a>
+        <a class="back-link" href="/#projects">All projects</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="case-hero container">
+          <p class="project-kind">Supervised business challenge, M2 BDEEM, December 2026</p>
+          <h1>NutriNova Foods: one audited data model for a five-year procurement plan</h1>
+          <p class="case-lead">
+            A food manufacturer asked how to protect its margin and secure its raw materials through
+            2032. I led the data track: I audited and cleaned the source files, built the Power BI
+            model and dashboard, and made sure every number in the team's recommendations could be
+            recalculated.
+          </p>
+
+          <dl class="case-meta">
+            <div><dt>Type</dt><dd>Team 3, four students from two Masters (BDEEM and E-Achat)</dd></div>
+            <div><dt>My part</dt><dd>Track 1: data audit and cleaning, data model, KPIs and dashboard</dd></div>
+            <div><dt>Tools</dt><dd>Python (pandas), Power BI Desktop, Power Query, DAX</dd></div>
+            <div><dt>Data</dt><dd>15 simulated CSV files: 12 raw materials, 36 suppliers, 6 products, 721 purchase orders, 2025–2026</dd></div>
+          </dl>
+
+          <ul class="case-stats" aria-label="Key numbers">
+            <li><strong>25</strong><span>data issues found and logged</span></li>
+            <li><strong>719</strong><span>valid purchase orders, €27.89M of spend</span></li>
+            <li><strong>10</strong><span>KPIs, each with its calculation and limits</span></li>
+            <li><strong>4 + 2</strong><span>dashboard pages plus two drill-through pages</span></li>
+          </ul>
+        </header>
+
+        <figure class="case-figure container">
+          <img src="/projects/nutrinova/market.jpg" alt="Power BI page Market and Margin with the cocoa +35% scenario applied: revenue 2026 €15.05M, BOM material cost €2.61M, contribution margin 40.8%, cocoa price trend for 2026, margin by product, and a price-shock simulator showing €76.15K of extra cost and a 40.3% margin after the shock." width="939" height="571" loading="eager" />
+          <figcaption>Page 1, Market &amp; Margin, with the "Cocoa +35% shock (2026)" scenario button applied. Simulated data.</figcaption>
+        </figure>
+
+        <section class="case-section container">
+          <h2>Context and objective</h2>
+          <div class="case-text">
+            <p>
+              NutriNova Foods is a fictional European maker of yogurts, desserts, protein drinks and
+              plant-based products. Its raw material prices were rising, its margin was slipping and
+              some materials depended on a few suppliers. Its systems were fragmented: procurement,
+              finance and sales each worked from their own files.
+            </p>
+            <p>
+              The challenge question: <strong>how can NutriNova protect its manufacturing margin,
+              secure its raw materials and anticipate market risks through 2032?</strong> Teams had
+              four days to build a quantified answer and a fifth to defend it before the Executive
+              Committee. New events arrived during the week, such as a 35% jump in the cocoa price
+              on day 2.
+            </p>
+            <p>
+              The team split into three tracks: business intelligence (my track), market
+              intelligence and procurement. Tracks 2 and 3 needed numbers they could trust, so the
+              data track came first.
+            </p>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>My contribution</h2>
+          <div class="case-text">
+            <ul class="bullets">
+              <li><strong>Data audit:</strong> checked all 15 files for broken keys, wrong units, missing values, duplicates and inconsistencies. I found 25 issues and logged each one with its original value, cleaned value and action. Nothing was deleted silently.</li>
+              <li><strong>Cleaning script:</strong> wrote a Python (pandas) script that applies every rule and writes 14 cleaned tables plus the issue log, so the whole cleaning can be re-run in one command.</li>
+              <li><strong>Data model:</strong> built a star schema in Power BI: four dimensions (calendar, suppliers, materials, products) filter nine fact tables through 16 single-direction relationships. I removed two links that created an ambiguous path.</li>
+              <li><strong>KPIs and DAX:</strong> defined 10 KPIs, from spend, on-time delivery and supplier concentration (HHI) to stock coverage, price volatility and a 0–100 supplier risk score. Each one is documented with its calculation and its limits.</li>
+              <li><strong>Dashboard:</strong> designed four pages that each answer one question, plus drill-through pages for a single material or supplier, synced slicers, scenario buttons and sliders that let the Committee change the risk weights live.</li>
+              <li><strong>Documentation:</strong> wrote the Track 1 dossier and the data dictionary, and presented the data slides in the team's Executive Committee deck.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>How I made the numbers trustworthy</h2>
+          <div class="case-text">
+            <p>A few of the 25 issues show why the audit mattered:</p>
+            <div class="table-wrap table-text">
+              <table>
+                <caption>Six of the 25 logged data issues and how each was handled</caption>
+                <thead>
+                  <tr><th scope="col">Issue</th><th scope="col">What I did</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Raw milk price of €490 in January 2025, against about €0.49 in other months</td><td>Price entered per 1,000 L: divided by 1,000</td></tr>
+                  <tr><td>Contract CTR001 at €44.89 per litre</td><td>Decimal error (assumption): set to €0.4489, logged as an assumption</td></tr>
+                  <tr><td>Order ACH00007 appears twice</td><td>One copy removed</td></tr>
+                  <tr><td>Order from supplier FOU999, which does not exist</td><td>Excluded from supplier KPIs (€5,147.53)</td></tr>
+                  <tr><td>Supplier FOU001 reports 134% on-time delivery</td><td>Blanked; used the rate observed in the order log (84.6%)</td></tr>
+                  <tr><td>Declared supplier dependence adds up to 53–102% per material</td><td>Replaced by each supplier's real share of spend</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Result: 721 raw order rows, 720 after removing the duplicate, 719 valid orders worth
+              €27,886,772. I also kept two figures apart that are easy to confuse: purchase spend
+              (€27.89M of orders) and the cost of the materials actually used in production (€4.96M).
+              They measure different things and are never added together.
+            </p>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>The dashboard</h2>
+          <div class="case-text">
+            <p>Each page answers one question for the Executive Committee.</p>
+          </div>
+          <div class="case-pair">
+            <figure class="case-figure">
+              <img src="/projects/nutrinova/procurement.jpg" alt="Power BI page Procurement and Suppliers: on-time delivery 75.4%, late delivery 24.6%, 3 contracts to renew by 28 February, total spend €27.89M, spend by material, supplier concentration (HHI) table and a supplier table with on-time delivery colour scale." width="939" height="571" loading="lazy" />
+              <figcaption>Page 2, where does the money go? Spend by material, concentration (HHI) and each supplier's reliability.</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <img src="/projects/nutrinova/supply-risk.jpg" alt="Power BI page Supply Risk and Continuity: stock coverage against safety stock with milk powder below safety stock and raw milk in critical backorder, lead time vs on-time delivery scatter, contracts ending by June 2027 and supply risk by material." width="939" height="571" loading="lazy" />
+              <figcaption>Page 3, where could production stop? Milk powder is below safety stock and raw milk is in backorder.</figcaption>
+            </figure>
+          </div>
+          <figure class="case-figure case-figure-narrow">
+            <img src="/projects/nutrinova/kraljic.jpg" alt="Power BI page Kraljic and Risk Weights: six weight sliders, a matrix of materials by supply risk score and production cost, and a supplier risk ranking with FOU015 at 56.7." width="939" height="571" loading="lazy" />
+            <figcaption>Page 4, which suppliers are most exposed? Six sliders set the weights of the risk score; the matrix and the ranking update live.</figcaption>
+          </figure>
+        </section>
+
+        <section class="case-section container">
+          <h2>What the team found and recommended</h2>
+          <div class="case-text">
+            <p>Tracks 2 and 3 used the model's figures to build the team's plan. In short:</p>
+            <ul class="bullets">
+              <li><strong>The margin is slipping.</strong> Revenue grew 5.1% in 2026 but material cost grew 11.6%, so the EBITDA margin fell from 29.84% to 28.80%. About half of the material cost increase comes from prices and half from volume.</li>
+              <li><strong>The cocoa shock is manageable.</strong> A 35% rise in the cocoa price adds about €76k of cost in 2026 and lowers the 2026 contribution margin from 40.8% to 40.3%, as long as cocoa contract CTR029 is renewed before 28 January 2027.</li>
+              <li><strong>Three gaps could stop production:</strong> raw milk is in backorder, milk powder is below its safety stock, and contracts cover only about a quarter of the PET cups that every product needs.</li>
+              <li><strong>Recommended actions:</strong> clear the raw milk backorder, bridge milk powder with split deliveries, move part of the volume to more reliable suppliers, and renegotiate the 2027 contracts with ±5% price limits and a 95% on-time delivery clause.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section container" id="documents">
+          <h2>Project documents</h2>
+          <div class="case-text">
+            <p>All companies, suppliers and figures are fictional: the case uses a simulated educational dataset.</p>
+            <ul class="doc-list">
+              <li>
+                <a href="/projects/nutrinova/NutriNova_Track1_dossier.pdf" target="_blank" rel="noopener">Track 1 dossier: data, BI model and KPIs (9 pages)</a>
+                <span>PDF. Audit, data model, the 10 KPIs with their limits, dashboard pages and assumptions.</span>
+              </li>
+              <li>
+                <a href="/projects/nutrinova/NutriNova_dashboard.pbix" download>Power BI dashboard file</a>
+                <span>PBIX, 0.4 MB. Opens in Power BI Desktop (free).</span>
+              </li>
+              <li>
+                <a href="/projects/nutrinova/NutriNova_data_dictionary.xlsx" download>Data dictionary and issue log</a>
+                <span>Excel. Every table, column, unit and DAX measure, plus the 25 logged issues.</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section container">
+          <h2>Critical reflection</h2>
+          <div class="case-text">
+            <ul class="bullets">
+              <li><strong>Simulated data.</strong> The dataset is a teaching simulation, so the findings show the method, not facts about a real company.</li>
+              <li><strong>Some numbers could not be reconciled.</strong> The €27.89M of purchases and the €4.96M of production material cost do not match, and butter and plastic film (€6.36M of purchases) appear in no recipe. I flagged these gaps instead of hiding them.</li>
+              <li><strong>Several cleaning choices are assumptions.</strong> For example, the negative raw milk stock is treated as a real backorder. If it were a sign error, the stock would cover 24.3 days instead. Each assumption is logged with its alternative.</li>
+              <li><strong>The risk score depends on our weights.</strong> The top five suppliers are only 3.6 points apart, so the order can change. That is why the weights are sliders the Committee can test.</li>
+            </ul>
+            <h3 class="case-subhead">What I learned</h3>
+            <p>
+              How to run a data audit that others can check, why one shared model avoids teams
+              arguing over different numbers, and how to explain data limits to non-specialists
+              without weakening the recommendation. Working with procurement students also showed me
+              which numbers buyers actually need in a negotiation.
+            </p>
+          </div>
+        </section>
+
+        <nav class="case-next container" aria-label="More projects">
+          <a class="btn btn-ghost" href="/#projects">Back to all projects</a>
+          <a class="btn btn-primary" href="/projects/apocia.html">Next: Apocia case study</a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year">2026</span> Namra Khalid Butt</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/case.js"></script>
+  </body>
+</html>
