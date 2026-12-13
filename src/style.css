@@ -136,8 +136,9 @@ button.btn { font-family: inherit; cursor: pointer; }
   letter-spacing: -0.035em; line-height: 0.98; margin-bottom: 1.5rem;
 }
 .hero-lead { font-size: 1.2rem; max-width: 36rem; color: var(--text); }
-.focus-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 2rem; }
-.focus-list li { border: 1px solid var(--line); border-radius: 999px; padding: .3rem .85rem; font-size: .9rem; color: var(--heading); }
+.focus-list { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 1.5rem 0 2rem; }
+.focus-list li { display: flex; align-items: center; gap: .55rem; font-size: .95rem; font-weight: 600; color: var(--data); cursor: default; }
+.focus-list li::before { content: ""; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); flex: none; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .social { display: flex; gap: 1.25rem; margin-top: 1.75rem; font-size: .95rem; }
 .social a { color: var(--muted); }
@@ -154,20 +155,6 @@ button.btn { font-family: inherit; cursor: pointer; }
   display: grid; place-items: center;
   font-family: var(--font-head); font-size: clamp(3rem, 7vw, 5rem); font-weight: 700; color: rgb(244 242 234 / .18);
 }
-.portrait-plot {
-  position: absolute; left: -12%; bottom: -8%; width: 70%;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px;
-  box-shadow: 0 20px 40px rgb(0 0 0 / .35);
-}
-.portrait-plot .pts circle { fill: var(--data); opacity: .85; }
-.portrait-plot .fit { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 210; stroke-dashoffset: 0; }
-
-/* The one animation: the regression line draws itself on load */
-@media (prefers-reduced-motion: no-preference) {
-  .portrait-plot .fit { animation: draw 1.4s .4s cubic-bezier(.6,.1,.2,1) both; }
-  @keyframes draw { from { stroke-dashoffset: 210; } to { stroke-dashoffset: 0; } }
-}
-
 /* ============ Sections ============ */
 .section { padding: clamp(4rem, 8vw, 6.5rem) 0; }
 .section-tint { background: var(--bg-tint); }
@@ -290,7 +277,6 @@ button.btn { font-family: inherit; cursor: pointer; }
   .tool-grid { grid-template-columns: 1fr; }
   .job-head { grid-template-columns: 1fr; }
   .job-date { grid-column: 1; grid-row: auto; }
-  .portrait-plot { left: -6%; }
 }
 
 /* ============ Case study pages ============ */
